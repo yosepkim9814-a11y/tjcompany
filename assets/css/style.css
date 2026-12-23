@@ -1984,3 +1984,57 @@ html[data-lang="en"] .nav-ko, html[data-lang="en"] .i18n-ko{display:none!importa
     font-size:22px;
   }
 }
+
+/* ===== 2026-12 home structure ===== */
+html[data-lang="ko"] body{word-break:keep-all; overflow-wrap:break-word}
+.sectionIntro h2,.ctaPanel h2,.heroCopy h1,.textPanel h3{text-wrap:balance; line-height:1.18}
+.heroMini span span{padding:0; border:0; background:none; border-radius:0; font-size:inherit; box-shadow:none; backdrop-filter:none}
+
+.stepList{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:22px}
+.stepItem{position:relative; padding-top:62px}
+.stepItem::before{content:""; position:absolute; top:20px; left:40px; right:-22px; height:1px; background:rgba(127,151,255,.34)}
+.stepItem:last-child::before{display:none}
+.stepNo{position:absolute; top:0; left:0; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(127,151,255,.6); background:#0b0e17; color:#dfe5ff; font-weight:700; font-size:15px; font-variant-numeric:tabular-nums}
+.stepItem h3{margin:0 0 8px; font-size:18px; line-height:1.3; color:#fff}
+.stepItem p{margin:0; color:var(--muted); font-size:15px; line-height:1.6}
+
+.factoryCardGrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px}
+.factoryCard{overflow:hidden; border-radius:24px; border:1px solid rgba(255,255,255,.09); background:#0c0f17}
+.factoryCard > img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; filter:saturate(.85)}
+.factoryCardBody{padding:26px}
+.factoryCardBody h3{margin:0 0 8px; font-size:24px; line-height:1.2; color:#fff}
+.factoryCardBody p{margin:0; color:var(--muted)}
+.factoryCardBody dl{margin:20px 0 0}
+.factoryCardBody dl div{display:grid; grid-template-columns:112px minmax(0,1fr); gap:14px; padding:11px 0; border-top:1px solid rgba(255,255,255,.08)}
+.factoryCardBody dt{color:var(--muted); font-size:14px}
+.factoryCardBody dd{margin:0; color:#fff; font-size:15px}
+
+.logoWall.logoThree{grid-template-columns:repeat(3, minmax(0,1fr))}
+.logoThree .logoCard.logoLight{display:grid; grid-template-columns:1fr; justify-items:center; text-align:center; gap:18px; padding:30px 20px}
+.logoThree .logoCard.logoLight > div:first-child{height:96px; width:100%; display:grid; place-items:center}
+.logoThree .logoCard img{max-width:170px; max-height:88px; width:auto; height:auto; object-fit:contain}
+.logoThree .logoCard h2{font-size:17px}
+
+.faqLayout{display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:40px; align-items:start}
+.faqList details{border-top:1px solid rgba(255,255,255,.12)}
+.faqList details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.faqList summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:20px; padding:20px 4px; font-size:18px; font-weight:700; color:#fff}
+.faqList summary::-webkit-details-marker{display:none}
+.faqList summary::after{content:"+"; font-weight:400; font-size:24px; line-height:1; color:#9fb0ff}
+.faqList details[open] summary::after{content:"−"}
+.faqList summary:focus-visible{outline:2px solid #9fb0ff; outline-offset:2px; border-radius:6px}
+.faqList details p{margin:0; padding:0 44px 22px 4px; color:var(--muted); line-height:1.7}
+.formStatus{min-height:24px; margin:12px 0 0; color:#dfe5ff; font-size:15px}
+
+@media (max-width:1100px){.stepList{grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:34px} .stepItem:nth-child(3)::before{display:none}}
+@media (max-width:920px){.factoryCardGrid,.faqLayout,.logoWall.logoThree{grid-template-columns:1fr} .faqLayout{gap:8px}}
+@media (max-width:640px){
+  .stepList{grid-template-columns:1fr; row-gap:0}
+  .stepItem,.stepItem:nth-child(3){padding:6px 0 28px 60px}
+  .stepItem::before,.stepItem:nth-child(3)::before{display:block; top:40px; bottom:0; left:20px; right:auto; width:1px; height:auto}
+  .stepItem:last-child::before{display:none}
+  .factoryCardBody{padding:20px}
+  .factoryCardBody dl div{grid-template-columns:96px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){.homeHero video{display:none}}
+.inquiryForm{margin-top:18px}

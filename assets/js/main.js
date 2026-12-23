@@ -222,4 +222,30 @@
   });
 
   applyLang(safeGetLang());
+
+  const inquiry = document.querySelector('[data-inquiry-form]');
+  if (inquiry) {
+    const status = inquiry.querySelector('[data-form-status]');
+    const button = inquiry.querySelector('[type="submit"]');
+    const say = function (ko, en) { status.textContent = currentLang === 'en' ? en : ko; };
+    inquiry.addEventListener('submit', function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      say('문의 내용을 보내고 있습니다.', 'Sending your inquiry.');
+      fetch(inquiry.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', body: new FormData(inquiry), headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error(String(res.status));
+          return res.json();
+        })
+        .then(function (data) {
+          if (String(data.success) !== 'true') throw new Error(data.message || 'not accepted');
+          inquiry.reset();
+          say('문의가 접수되었습니다. 검토 후 연락드리겠습니다.', 'Your inquiry has been received. We will reply after review.');
+        })
+        .catch(function () {
+          say('전송하지 못했습니다. tj@tjcompany.co.kr로 메일을 보내시거나 02-2038-8681로 전화 주세요.', 'Your inquiry was not sent. Please email tj@tjcompany.co.kr or call +82 2 2038 8681.');
+        })
+        .then(function () { button.disabled = false; });
+    });
+  }
 })();

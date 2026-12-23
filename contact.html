@@ -22,7 +22,7 @@
           }
         })();
       </script>
-      <link rel="stylesheet" href="assets/css/style.css?v=20260922-3" />
+      <link rel="stylesheet" href="assets/css/style.css?v=20261223-1" />
 
       <meta property="og:site_name" content="TJ COMPANY" />
       <meta property="og:title" content="Contact | TJ COMPANY" />
@@ -111,11 +111,12 @@
       <div class="contactInfo">
         <p><span><span class="i18n-ko">서울특별시 구로구 디지털로26길 123 지플러스타워 812호</span><span class="i18n-en">812, Gplus Tower, 123 Digital-ro 26-gil, Guro-gu, Seoul</span></span></p>
         <p><a href="tel:+82220388681">T. +82 2 2038 8681</a></p>
+        <p><a href="mailto:tj@tjcompany.co.kr">E. tj@tjcompany.co.kr</a></p>
         <p>F. +82 2 2038 4640</p>
       </div>
 
       <div class="buttonRow">
-        <a class="btn btnDark" href="tel:+82220388681"><span><span class="i18n-ko">전화 문의</span><span class="i18n-en">Call head office</span></span></a>
+        <a class="btn btnPrimary" href="tel:+82220388681"><span><span class="i18n-ko">전화 문의</span><span class="i18n-en">Call head office</span></span></a>
         <a class="btn btnGhostDark" href="production.html"><span><span class="i18n-ko">생산 네트워크 보기</span><span class="i18n-en">See production</span></span></a>
       </div>
 
@@ -133,8 +134,8 @@
       <span class="cardLabel"><span><span class="i18n-ko">문의 폼</span><span class="i18n-en">Inquiry form</span></span></span>
       <h2><span><span class="i18n-ko">프로젝트 내용을 남겨주세요.</span><span class="i18n-en">Tell us about your project.</span></span></h2>
       <p class="mutedBlock"><span><span class="i18n-ko">기본 정보와 요청 내용을 남겨주시면 검토 후 연락드립니다.</span><span class="i18n-en">Leave your basic information and project request, and we will get back to you after review.</span></span></p>
-
-      <form class="inquiryForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form class="inquiryForm" data-inquiry-form action="https://formsubmit.co/tj@tjcompany.co.kr" method="POST">
+        <input type="hidden" name="_subject" value="[TJ COMPANY 홈페이지] 새 프로젝트 문의" />
         <div class="formGrid">
           <label>
             <span><span><span class="i18n-ko">이름</span><span class="i18n-en">Name</span></span></span>
@@ -166,6 +167,22 @@
               <option value="Other" data-text-ko="기타" data-text-en="Other">기타</option>
             </select>
           </label>
+          <label>
+            <span><span class="i18n-ko">연락처</span><span class="i18n-en">Phone</span></span>
+            <input name="phone" type="tel" placeholder="선택 입력" data-placeholder-ko="선택 입력" data-placeholder-en="Optional" />
+          </label>
+          <label>
+            <span><span class="i18n-ko">아이템</span><span class="i18n-en">Item</span></span>
+            <input name="item" type="text" placeholder="예: 데님 팬츠, 재킷" data-placeholder-ko="예: 데님 팬츠, 재킷" data-placeholder-en="e.g. denim pants, jacket" />
+          </label>
+          <label>
+            <span><span class="i18n-ko">예상 수량</span><span class="i18n-en">Estimated quantity</span></span>
+            <input name="quantity" type="text" placeholder="예: 스타일당 3,000장" data-placeholder-ko="예: 스타일당 3,000장" data-placeholder-en="e.g. 3,000 pcs / style" />
+          </label>
+          <label>
+            <span><span class="i18n-ko">희망 납기</span><span class="i18n-en">Target delivery</span></span>
+            <input name="delivery" type="text" placeholder="예: 2027년 3월" data-placeholder-ko="예: 2027년 3월" data-placeholder-en="e.g. March 2027" />
+          </label>
         </div>
 
         <label>
@@ -176,7 +193,8 @@
                     data-placeholder-en="Tell us about your item, timeline, and request."></textarea>
         </label>
 
-        <button class="btn btnDark" type="submit"><span><span class="i18n-ko">문의 보내기</span><span class="i18n-en">Send inquiry</span></span></button>
+        <button class="btn btnPrimary" type="submit"><span><span class="i18n-ko">문의 보내기</span><span class="i18n-en">Send inquiry</span></span></button>
+        <p class="formStatus" data-form-status role="status" aria-live="polite"></p>
       </form>
     </article>
   </div>
@@ -212,6 +230,7 @@
 
       <div class="footerMeta">
         <a href="tel:+82220388681">T. +82 2 2038 8681</a>
+        <a href="mailto:tj@tjcompany.co.kr">E. tj@tjcompany.co.kr</a>
         <span>F. +82 2 2038 4640</span>
       </div>
     </div>
@@ -231,6 +250,6 @@
   </figure>
 </div>
 
-<script src="assets/js/main.js?v=20260922-2"></script>
+<script src="assets/js/main.js?v=20261223-1"></script>
 </body>
 </html>
